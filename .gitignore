@@ -1,0 +1,12 @@
+# Real credentials - see config.example.php
+config.php
+
+# PHP error log Bluehost writes into the site folder
+error_log
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

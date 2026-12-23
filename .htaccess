@@ -1,0 +1,19 @@
+# Gerdts - Apache settings for https://kirbypark.net/gerdts
+
+DirectoryIndex index.php
+Options -Indexes
+
+# Never serve config, SQL, markdown, logs or dotfiles over the web.
+<FilesMatch "^(config(\.example)?\.php|README\.md|error_log|\..*)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(sql|md|log)$">
+    Require all denied
+</FilesMatch>
+
+# Send plain-http visitors to https.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} off
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
