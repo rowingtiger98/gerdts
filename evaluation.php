@@ -33,6 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $type    = property_type_info($ev['GD_Property_Type']);
 $status  = EVALUATION_STATUSES[$ev['GD_Status']] ?? ['label' => ucfirst($ev['GD_Status']), 'badge' => ''];
 $address = evaluation_address($ev);
+$inputs  = model_load_inputs($ev['GD_Inputs'] ?? null, $user);
 
 page_start($ev['GD_Property_Name'], ['nav' => 'dashboard']);
 ?>
@@ -47,17 +48,38 @@ page_start($ev['GD_Property_Name'], ['nav' => 'dashboard']);
         <span class="badge <?= e($status['badge']) ?>"><?= e($status['label']) ?></span>
     </div>
 
+    <?php
+    $done = array_map('intval', $inputs['completed_steps']);
+    $next = null;
+    foreach (MODEL_STEPS as $n => $_) { if (!in_array($n, $done, true)) { $next = $n; break; } }
+    ?>
     <div class="card">
-        <dl class="details">
-            <div><dt>Type</dt><dd><?= e($type['label'] ?? $ev['GD_Property_Type']) ?></dd></div>
-            <div><dt>Class</dt><dd><?= e($type['class'] ?? '—') ?></dd></div>
-            <div><dt>Started</dt><dd><?= e(nice_date($ev['GD_Created_At'])) ?></dd></div>
-            <div><dt>Last updated</dt><dd><?= e(nice_date($ev['GD_Updated_At'])) ?></dd></div>
-        </dl>
+        <div class="card-head">
+            <div>
+                <h3>Inputs</h3>
+                <p class="muted small" style="margin:4px 0 0"><?= count($done) ?> of <?= count(MODEL_STEPS) ?> steps done · last updated <?= e(nice_date($ev['GD_Updated_At'])) ?></p>
+            </div>
+            <a class="btn <?= $next ? 'btn-primary' : 'btn-outline' ?>" href="evaluation_edit.php?id=<?= (int)$ev['GD_Evaluation_ID'] ?>&amp;step=<?= $next ?: 1 ?>"><?= $next ? ($done ? 'Continue' : 'Start') . ' with step ' . $next : 'Edit inputs' ?></a>
+        </div>
+        <ol class="step-list">
+            <?php foreach (MODEL_STEPS as $n => $s) { $is_done = in_array($n, $done, true); ?>
+            <li class="<?= $is_done ? 'is-done' : '' ?>">
+                <span class="step-num"><?= $is_done ? '&#10003;' : $n ?></span>
+                <div>
+                    <strong><?= e($s['title']) ?></strong>
+                    <span class="muted small"><?= e($is_done ? model_step_summary($n, $inputs) : 'Not started') ?></span>
+                </div>
+                <a class="btn btn-quiet btn-sm" href="evaluation_edit.php?id=<?= (int)$ev['GD_Evaluation_ID'] ?>&amp;step=<?= $n ?>"><?= $is_done ? 'Edit' : 'Open' ?></a>
+            </li>
+            <?php } ?>
+        </ol>
+    </div>
+
+    <div class="card">
         <div class="card-body">
             <div class="placeholder-panel">
-                <h3>Investment analysis coming soon</h3>
-                <p class="small" style="margin:0">The property inputs and investment outlook will appear here once the analysis model is added.</p>
+                <h3>Cash flows and investment results coming next</h3>
+                <p class="small" style="margin:0">Once the inputs are in, this page will show the CCIM DCF results: cash flows, sale proceeds, IRR, and capital accumulation.</p>
             </div>
         </div>
     </div>
@@ -91,5 +113,6 @@ page_start($ev['GD_Property_Name'], ['nav' => 'dashboard']);
             </div>
         </div>
     </div>
+    <p class="ccim-notice"><?= e(CCIM_NOTICE) ?></p>
 </div>
 <?php page_end();

@@ -10,8 +10,8 @@ PHP + MySQL, hosted on Bluehost at **https://kirbypark.net/gerdts**.
    (`DB_PASS`). Check `APP_SESSION_PATH` matches the session folder
    (`/home2/kirbypar/sessions/gerdts` - use `/home/...` if that's the account's home).
 3. In phpMyAdmin (`kirbypar_gerdts` > SQL), run the files in `sql/` that haven't
-   been run yet, in order. `001` and `002` are done on the server; `003` adds user
-   states and access requests.
+   been run yet, in order. `001`–`003` are done on the server; `004` adds the
+   evaluation inputs (CCIM DCF model).
 4. Your account has no password yet, so go to `/gerdts/account_reset.php`, enter your
    email, and use the emailed link to set one.
 
@@ -58,7 +58,9 @@ SHA-256 of each link's token is stored.
 | `request_access.php` | Public form to ask for an account |
 | `login.php`, `logout.php`, `account_reset.php` | Log in / out, set or reset password |
 | `dashboard.php` | A user's evaluations + "New evaluation" |
-| `evaluation_new.php`, `evaluation.php` | Start an evaluation / view one (analysis to come) |
+| `evaluation_edit.php` | The CCIM DCF input form, in 7 steps (new evaluation when there's no id) |
+| `evaluation.php` | One evaluation: progress and an input summary (results to come) |
+| `includes/model/` | The CCIM DCF model: inputs, form pieces, the step forms (spec: `docs/model/`) |
 | `account.php` | My Account: Admin tools (admins and up), name, password |
 | `users.php`, `user_edit.php` | Manage users: access requests, accounts (admin and up) |
 | `includes/` | Shared code (blocked from the web by `.htaccess`) |

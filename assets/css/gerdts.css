@@ -321,6 +321,132 @@ input[readonly] { background: var(--surface-2); color: var(--muted); }
 textarea { resize: vertical; min-height: 96px; }
 
 /* ==========================================================================
+   Evaluation form
+   ========================================================================== */
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Step bar */
+.stepper {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;
+    margin-bottom: 20px; padding: 6px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.stepper-item {
+    display: flex; align-items: center; gap: 10px; min-width: 0;
+    padding: 10px 12px; border: 0; border-radius: 10px; background: transparent;
+    font: 500 .85rem/1.2 var(--font); color: var(--muted); text-align: left; cursor: pointer;
+}
+.stepper-item:hover:not(:disabled) { background: var(--bg); color: var(--ink); }
+.stepper-item:disabled { cursor: default; opacity: .55; }
+.step-num {
+    flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; font-size: .8rem; background: var(--bg); color: var(--muted); border: 1px solid var(--line);
+}
+.step-title { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; }
+.stepper-item.is-done .step-num { background: var(--green-soft); color: var(--green); border-color: #c9ddd0; }
+.stepper-item.is-current { background: var(--green-soft); color: var(--green-dark); font-weight: 600; }
+.stepper-item.is-current .step-num { background: var(--green); color: #fff; border-color: var(--green); }
+
+/* Field pieces */
+.form-section { margin: 30px 0 6px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 1rem; }
+.card-body > .form-section:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.form-section + .muted { margin-bottom: 16px; }
+.form-grid.three { grid-template-columns: repeat(3, 1fr); }
+.form-grid.tight { gap: 20px; }
+.field-error { margin: 6px 0 0; font-size: .825rem; font-weight: 500; color: var(--red); }
+[aria-invalid="true"] { border-color: var(--red) !important; background: #fffafa !important; }
+
+.method-amount-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 10px; }
+
+/* A number box with its unit drawn inside */
+.unit-input { position: relative; display: block; }
+.unit-input input { text-align: right; font-variant-numeric: tabular-nums; }
+.unit-input .u-pre, .unit-input .u-suf {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-size: .9rem; pointer-events: none;
+}
+.unit-input .u-pre { left: 10px; }
+.unit-input .u-suf { right: 10px; }
+.unit-input[data-unit="money"] .u-pre::before,
+.unit-input[data-unit="unit_money"] .u-pre::before { content: "$"; }
+.unit-input[data-unit="unit_money"] .u-suf::before { content: "/unit"; }
+.unit-input[data-unit="pct"] .u-suf::before { content: "%"; }
+.unit-input[data-unit="years"] .u-suf::before { content: "yrs"; }
+.unit-input[data-unit="ratio"] .u-suf::before { content: "×"; }
+.unit-input[data-unit] input[type=text] { padding-left: 10px; padding-right: 10px; }
+.unit-input[data-unit="money"] input[type=text], .unit-input[data-unit="unit_money"] input[type=text] { padding-left: 22px; }
+.unit-input[data-unit="pct"] input[type=text] { padding-right: 26px; }
+.unit-input[data-unit="ratio"] input[type=text] { padding-right: 26px; }
+.unit-input[data-unit="years"] input[type=text] { padding-right: 38px; }
+.unit-input[data-unit="unit_money"] input[type=text] { padding-right: 44px; }
+
+/* Tables of inputs */
+.form-table-wrap { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; }
+.form-table { width: 100%; border-collapse: collapse; }
+.form-table th, .form-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.form-table thead th {
+    font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); background: var(--surface-2);
+}
+.form-table tbody tr:last-child th, .form-table tbody tr:last-child td { border-bottom: 0; }
+.form-table tbody th { font-weight: 600; font-size: .9rem; }
+.form-table .cell-sub { display: block; font-weight: 400; font-size: .8rem; color: var(--muted); }
+.form-table input[type=text], .form-table select { padding: 8px 10px; font-size: .9rem; }
+.form-table .unit-input input { min-width: 0; }
+
+.year-table { min-width: max-content; }
+.year-table .row-head {
+    position: sticky; left: 0; z-index: 1; background: var(--surface);
+    width: 260px; min-width: 260px; box-shadow: 1px 0 0 var(--line);
+}
+.year-table thead .row-head { background: var(--surface-2); }
+.year-table .year-col { width: 118px; min-width: 118px; text-align: right; }
+.year-table td.year-col { position: relative; padding: 8px 6px; }
+.year-table .unit-input input { padding-top: 7px; padding-bottom: 7px; font-size: .875rem; }
+.year-method { margin-top: 6px; font-size: .78rem !important; padding: 5px 8px !important; color: var(--ink-2); }
+.line-label {
+    width: 100%; padding: 4px 6px !important; margin-left: -6px;
+    border: 1px dashed transparent !important; background: transparent !important;
+    font: 600 .9rem var(--font) !important; color: var(--ink);
+}
+.line-label:hover, .line-label:focus { border-color: var(--line-strong) !important; background: var(--surface) !important; }
+.cell-error {
+    position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--red); color: #fff; font-size: .7rem; font-weight: 700; cursor: help;
+}
+
+.step-actions {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 16px 28px; border-top: 1px solid var(--line); background: var(--surface-2);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+.step-actions-right { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.step-list { list-style: none; margin: 0; padding: 0; }
+.step-list li { display: flex; align-items: center; gap: 14px; padding: 14px 24px; border-bottom: 1px solid var(--line); }
+.step-list li:last-child { border-bottom: 0; }
+.step-list li > div { flex: 1; min-width: 0; }
+.step-list strong { display: block; font-weight: 600; }
+.step-list .step-num {
+    flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; font-size: .8rem; background: var(--bg); color: var(--muted); border: 1px solid var(--line);
+}
+.step-list .is-done .step-num { background: var(--green-soft); color: var(--green); border-color: #c9ddd0; }
+
+.ccim-notice { margin-top: 18px; font-size: .78rem; color: var(--muted); text-align: center; }
+
+@media (max-width: 1000px) {
+    .stepper { display: flex; overflow-x: auto; }
+    .stepper-item { flex: none; }
+}
+@media (max-width: 640px) {
+    .form-grid.three, .method-amount-row { grid-template-columns: 1fr; }
+    .year-table .row-head { width: 190px; min-width: 190px; }
+    .step-actions { padding: 14px 18px; }
+}
+
+/* ==========================================================================
    Front page
    ========================================================================== */
 

@@ -18,7 +18,7 @@ page_start('Your Properties', ['nav' => 'dashboard']);
             <h1>Your properties</h1>
             <p>Every property you've researched, most recent first.</p>
         </div>
-        <a href="evaluation_new.php" class="btn btn-primary btn-lg">
+        <a href="evaluation_edit.php" class="btn btn-primary btn-lg">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             New evaluation
         </a>
@@ -39,7 +39,7 @@ page_start('Your Properties', ['nav' => 'dashboard']);
             </div>
             <h2>No properties yet</h2>
             <p>Start your first evaluation to see a property's investment outlook. It'll be saved here so you can come back to it.</p>
-            <a href="evaluation_new.php" class="btn btn-primary">Start an evaluation</a>
+            <a href="evaluation_edit.php" class="btn btn-primary">Start an evaluation</a>
         </div>
     <?php } else { ?>
         <div class="table-wrap">
