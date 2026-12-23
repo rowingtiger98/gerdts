@@ -62,6 +62,7 @@ SHA-256 of each link's token is stored.
 | `evaluation.php` | One evaluation: progress and an input summary (results to come) |
 | `includes/model/` | The CCIM DCF model: inputs, form pieces, step forms, calculations, results display (spec: `docs/model/`) |
 | `tests/` | `php tests/run_model_tests.php` checks the calculations against Excel. Not needed on the server |
+| `tools/` | Python scripts that fill in and read the CCIM workbook to make test cases. Not needed on the server |
 | `account.php` | My Account: Admin tools (admins and up), name, password |
 | `users.php`, `user_edit.php` | Manage users: access requests, accounts (admin and up) |
 | `includes/` | Shared code (blocked from the web by `.htaccess`) |

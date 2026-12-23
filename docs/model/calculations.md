@@ -24,8 +24,9 @@ line of every year must match to the cent, and every ratio to 1e-6.
 | case1 | A condo from a March 2025 CCIM report: itemized expenses, min of LTV/DSCR loan, growth-rate sale, no 2nd mortgage | matches |
 | case2 | Made up: per-unit rent, other income, % of GOI expenses, cap-rate price, DSCR loan due before the sale, 2nd mortgage, personal property, cap-rate sale, NPV rates, capital accumulation | matches (both cases: 2,728 checks) |
 
-To add a case: fill in a copy of the workbook (scratch tool `prefill_*.py`), open and save it
-in Excel, then pull the results with `expected.py` into `<name>_expected.json`.
+To add a case, fill in a copy of the workbook with `tools/prefill_<case>.py` and have it opened
+and saved in Excel. Then pull the results with `tools/extract_results.py` into
+`<case>_expected.json`. The steps are in `CLAUDE.md`.
 
 ## Workbook quirks
 
