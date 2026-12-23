@@ -1,0 +1,45 @@
+{
+  "_about": "Test case 2: a made-up 12-unit apartment using what case 1 does not: per-unit rent, other income, a total-expense method, cap-rate pricing, debt-coverage loan sizing, a 1st mortgage due before the sale, a 2nd mortgage, personal property, cap-rate sale, dollar cost of sale, NPV rates and capital accumulation.",
+  "completed_steps": [1, 2, 3, 4, 5, 6, 7],
+  "property": {
+    "name": "Test case 2", "street": "200 Example Avenue", "property_type": "multifamily",
+    "hold_years": 7, "size": 12,
+    "land":              { "method": "pct_basis", "amount": 20 },
+    "improvements":      { "method": "pct_basis", "amount": 75 },
+    "personal_property": { "method": "pct_basis", "amount": 5 },
+    "improvements_class": "Residential",
+    "personal_property_life": 5,
+    "acquisition_price": { "method": "cap_rate",  "amount": 6.5 },
+    "acquisition_costs": { "method": "pct_price", "amount": 1.5 }
+  },
+  "financing": {
+    "loan_amount_method": "dscr",
+    "loan_costs_method": "pct_loan",
+    "loans": [
+      { "amount": null, "max_ltv": null, "min_dscr": 1.25, "rate": 6.25, "amortization_years": 30,
+        "term_years": 5, "payments_per_year": 12, "costs": 1 },
+      { "amount": 50000, "max_ltv": null, "min_dscr": null, "rate": 8, "amortization_years": 15,
+        "term_years": 10, "payments_per_year": 12, "costs": 1 }
+    ]
+  },
+  "investor": {
+    "tax_ordinary": 32, "tax_capital_gains": 20, "tax_recapture": 25,
+    "disposition_price": { "method": "cap_rate", "amount": 7 },
+    "disposition_cost":  { "method": "dollar",   "amount": 45000 },
+    "npv_rate_bt": 10, "npv_rate_at": 8
+  },
+  "capital_accumulation": {
+    "capital_to_invest": 750000,
+    "reinvest_tiers": [ { "to": 25000, "rate": 3 }, { "to": 100000, "rate": 5 } ],
+    "reinvest_above_rate": 7, "safe_rate": 2
+  },
+  "income": {
+    "pri":     { "method": "yr1_unit_pct", "values": [14400, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] },
+    "other":   { "method": "yr1_pct",      "values": [6000, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] },
+    "vacancy": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+  },
+  "expenses": {
+    "method": "pct_goi",
+    "total": { "values": [38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38] }
+  }
+}

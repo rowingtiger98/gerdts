@@ -45,8 +45,11 @@ require_once __DIR__ . '/mail.php';
 require_once __DIR__ . '/accounts.php';
 require_once __DIR__ . '/evaluations.php';
 require_once __DIR__ . '/model/inputs.php';
+require_once __DIR__ . '/model/excel.php';
+require_once __DIR__ . '/model/calc.php';
 require_once __DIR__ . '/model/form.php';
 require_once __DIR__ . '/model/steps.php';
+require_once __DIR__ . '/model/results.php';
 require_once __DIR__ . '/layout.php';
 require_once __DIR__ . '/admin_tools.php';
 

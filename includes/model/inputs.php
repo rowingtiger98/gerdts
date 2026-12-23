@@ -157,6 +157,7 @@ function model_default_inputs(array $user): array
             'tax_ordinary' => null, 'tax_capital_gains' => null, 'tax_recapture' => null,
             'disposition_price' => ['method' => 'cap_rate',  'amount' => null],
             'disposition_cost'  => ['method' => 'pct_price', 'amount' => null],
+            'npv_rate_bt' => null, 'npv_rate_at' => null,
         ],
         'capital_accumulation' => [
             'capital_to_invest' => null,
@@ -295,6 +296,8 @@ function model_apply_step(int $step, array $post, array $inputs): array
         $v['tax_recapture']     = $r->number('investor[tax_recapture]', 'num', 0, 100);
         $v['disposition_price'] = $r->methodAmount('investor[disposition_price]', DISPOSITION_PRICE_METHODS);
         $v['disposition_cost']  = $r->methodAmount('investor[disposition_cost]', DISPOSITION_COST_METHODS);
+        $v['npv_rate_bt']       = $r->number('investor[npv_rate_bt]', 'num', -100, 100);
+        $v['npv_rate_at']       = $r->number('investor[npv_rate_at]', 'num', -100, 100);
         break;
 
     case 'income':

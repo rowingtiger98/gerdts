@@ -1,0 +1,46 @@
+{
+  "_about": "Test case 1: a condo analysis from a CCIM instructor's March 2025 report, re-entered in CCIM DCF v12.2 (rjg) and recalculated in Excel. Name and address replaced with placeholders.",
+  "completed_steps": [1, 2, 3, 4, 5, 6],
+  "property": {
+    "name": "Test case 1", "street": "100 Example Street", "city": "", "state": "", "zip": "",
+    "property_type": "condo", "purpose": "Model test", "prepared_by": "Test",
+    "hold_years": 5, "size": 912,
+    "land":              { "method": "assessed", "amount": 112329 },
+    "improvements":      { "method": "assessed", "amount": 273473 },
+    "personal_property": { "method": "assessed", "amount": 0 },
+    "improvements_class": "Residential",
+    "personal_property_life": null,
+    "acquisition_price": { "method": "actual", "amount": 350000 },
+    "acquisition_costs": { "method": "actual", "amount": 5000 }
+  },
+  "financing": {
+    "loan_amount_method": "min_ltv_dscr",
+    "loan_costs_method": "pct_loan",
+    "loans": [
+      { "amount": null, "max_ltv": 70, "min_dscr": 1.2, "rate": 7, "amortization_years": 20,
+        "term_years": 5, "payments_per_year": 12, "costs": 1 },
+      { "amount": null, "max_ltv": null, "min_dscr": null, "rate": null, "amortization_years": null,
+        "term_years": null, "payments_per_year": 12, "costs": null }
+    ]
+  },
+  "investor": {
+    "tax_ordinary": 37, "tax_capital_gains": 20, "tax_recapture": 25,
+    "disposition_price": { "method": "growth", "amount": 8 },
+    "disposition_cost":  { "method": "pct_price", "amount": 7 }
+  },
+  "income": {
+    "pri":     { "method": "yr1_pct", "values": [18000, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5] },
+    "other":   { "method": "yr1_pct", "values": [null, null, null, null, null, null, null, null, null, null, null] },
+    "vacancy": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  },
+  "expenses": {
+    "method": "itemized",
+    "lines": {
+      "real_estate_taxes":   { "method": "yr1_pct",  "values": [2395, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] },
+      "property_insurance":  { "method": "yr1_pct",  "values": [1000, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] },
+      "offsite_management":  { "method": "pct_goi",  "values": [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8] },
+      "repairs_maintenance": { "method": "yr1_pct",  "values": [1000, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] },
+      "advertising":         { "method": "per_year", "values": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100] }
+    }
+  }
+}

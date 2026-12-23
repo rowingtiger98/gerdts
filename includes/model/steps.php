@@ -161,6 +161,12 @@ function render_step_sale(array $in): void
             ['hint' => 'By cap rate, the price is the net operating income of the year after the sale divided by the rate. By growth rate, the acquisition price grows at the rate each year. Rounded to the nearest $1,000.']) ?>
         <?= f_method_amount('investor[disposition_cost]', 'Cost of sale', DISPOSITION_COST_METHODS, $v['disposition_cost']) ?>
     </div>
+
+    <h3 class="form-section">Discount rates for net present value</h3>
+    <div class="form-grid">
+        <?= f_number('investor[npv_rate_bt]', 'Before tax', $v['npv_rate_bt'], 'pct', ['hint' => 'Your required return before tax. Optional.']) ?>
+        <?= f_number('investor[npv_rate_at]', 'After tax', $v['npv_rate_at'], 'pct', ['hint' => 'Your required return after tax. Optional.']) ?>
+    </div>
     <?php
 }
 

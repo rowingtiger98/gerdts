@@ -1,8 +1,8 @@
 <?php
 /**
- * evaluation.php?id= - one of the user's evaluations. Shows the property; the
- * spreadsheet inputs and investment outlook will live here. Users can only open
- * their own evaluations.
+ * evaluation.php?id=[&view=wof] - one of the user's evaluations: its inputs, step by
+ * step, and the CCIM DCF results (view=wof shows them without financing).
+ * Users can only open their own evaluations.
  */
 require_once __DIR__ . '/includes/bootstrap.php';
 $user = require_login();
@@ -75,14 +75,21 @@ page_start($ev['GD_Property_Name'], ['nav' => 'dashboard']);
         </ol>
     </div>
 
+    <?php
+    $missing = model_missing_steps($inputs);
+    if ($missing) { ?>
     <div class="card">
         <div class="card-body">
             <div class="placeholder-panel">
-                <h3>Cash flows and investment results coming next</h3>
-                <p class="small" style="margin:0">Once the inputs are in, this page will show the CCIM DCF results: cash flows, sale proceeds, IRR, and capital accumulation.</p>
+                <h3>Results appear when the inputs are in</h3>
+                <p class="small" style="margin:0">Still to do: <?= e(implode(', ', array_map(static fn($n) => $n . '. ' . MODEL_STEPS[$n]['title'], $missing))) ?>. Capital accumulation (step 7) is optional.</p>
             </div>
         </div>
     </div>
+    <?php } else {
+        $view = ($_GET['view'] ?? '') === 'wof' ? 'unfinanced' : 'financed';
+        render_results($inputs, model_results($inputs), $view, 'evaluation.php?id=' . (int)$ev['GD_Evaluation_ID']);
+    } ?>
 
     <div class="card card-danger">
         <div class="card-head">
