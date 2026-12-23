@@ -13,3 +13,4 @@ Thumbs.db
 
 # Source Excel workbooks for the investment model - kept local, not in git
 /spreadsheets/
+__pycache__/
