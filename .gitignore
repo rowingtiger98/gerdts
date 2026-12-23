@@ -10,3 +10,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Source Excel workbooks for the investment model - kept local, not in git
+/spreadsheets/
